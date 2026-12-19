@@ -2,6 +2,10 @@
   "name": "@snapshot-labs/keycard",
   "version": "0.6.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/snapshot-labs/keycard.js.git"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [

@@ -3,9 +3,12 @@ name: Publish
 on:
   release:
     types: [created]
+  workflow_dispatch:
 
 permissions:
   contents: read
+  # npm trusted publishing: npm checks this workflow's identity, no token
+  id-token: write
 
 jobs:
   publish:
@@ -18,9 +21,8 @@ jobs:
           bun-version: '1.4.4'
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org/
+          node-version: 24
+      # Trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@latest
       - run: bun install --frozen-lockfile
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
