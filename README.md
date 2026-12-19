@@ -57,4 +57,4 @@ bun run build
 
 ## Release
 
-Bump `version` in `package.json`, then create a GitHub release: it publishes the package to npm.
+Bump `version` in `package.json`, then create a GitHub release: it publishes the package to npm through npm trusted publishing (no token). To retry, run the Publish workflow by hand.
